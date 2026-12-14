@@ -1,0 +1,13 @@
+[package]
+name = "identifiers"
+version = "0.1.0"
+standard = "c++23"
+
+[lib]
+module = "app.identifiers"
+sources = ["identifiers.cppm"]
+
+[dependencies]
+counter = { version = "0.1.0", pub = true }
+bindgento-plugin = "0.1.0"
+rstd-std = "0.1.19"

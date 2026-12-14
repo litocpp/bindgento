@@ -1,0 +1,17 @@
+[package]
+name = "bindgento-plugin"
+version.workspace = true
+license.workspace = true
+standard = "c++23"
+lito-version = "0.8.17"
+
+[plugin]
+module = "bindgento.plugin"
+
+[plugin.outputs]
+declarations = { extension = "bto", version = 3 }
+descriptions = { extension = "bts", version = 2 }
+
+[dependencies]
+bindgento = { workspace = true, features = ["clang"] }
+bindgento-serde = { workspace = true }

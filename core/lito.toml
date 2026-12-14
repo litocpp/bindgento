@@ -1,0 +1,39 @@
+[package]
+name = "bindgento"
+version.workspace = true
+license.workspace = true
+standard = "c++23"
+lito-version = "0.8.17"
+
+[lib]
+module = "bindgento"
+sources = ["src/lib.cppm", "src/input.cppm", "src/selection.cppm", "src/conversion.cppm"]
+when = [
+  { condition = "feature.js", source-groups = ["js"] },
+  { condition = "feature.clang", source-groups = ["clang"] },
+]
+
+[source-groups.js]
+sources = ["src/schema.cppm", "src/api.cppm", "src/js.cppm", "src/wasmto.cppm"]
+
+[source-groups.clang]
+sources = ["src/clang.cppm"]
+
+[features.js]
+default = false
+
+[features.clang]
+default = false
+
+[[bin]]
+name = "bindgento-js"
+host-tool = true
+sources = ["src/main.cpp"]
+
+[[test]]
+name = "declarations"
+sources = ["tests/declarations.cpp"]
+
+[dependencies]
+lito-plugin-sdk = { builtin = "lito-plugin-sdk", condition = "feature.clang" }
+bindgento-serde = { workspace = true, condition = "feature.js" }

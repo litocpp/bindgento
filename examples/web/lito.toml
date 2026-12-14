@@ -1,0 +1,27 @@
+[package]
+name = "counter-web"
+version = "0.1.0"
+standard = "c++23"
+
+[[bin]]
+name = "counter-web"
+module = "app.web"
+sources = ["main.cppm"]
+link-stdlib = false
+
+[profile.base]
+exceptions = false
+rtti = false
+
+[external-sources.counter-api]
+path = ".."
+
+[dependencies]
+identifiers = "0.1.0"
+counter = "0.1.0"
+bindgento = { version = "0.1.0", features = ["js"], usage = "tool" }
+rstd-std = "0.1.19"
+wasmto = "0.1.0"
+wasmto-plugin = "0.1.0"
+wasmto-bindgen = { version = "0.1.0", usage = "tool" }
+bindgento-values = { version = "0.1.0", features = ["wasmto"] }

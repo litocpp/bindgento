@@ -1,0 +1,12 @@
+[package]
+name = "counter"
+version = "0.1.0"
+standard = "c++23"
+
+[lib]
+module = "app.counter"
+sources = ["counter.cppm", "format.cppm"]
+
+[dependencies]
+rstd-std = { version = "0.1.5", pub = true }
+bindgento-plugin = "0.1.0"

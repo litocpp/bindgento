@@ -1,0 +1,22 @@
+app::format_count formatCount
+app::echo echo
+app::invert invert
+app::store store
+app::read read
+app::update update
+app::mode mode
+app::scores scores
+app::unsigned_count unsignedCount
+app::lookup lookup
+app::lookup rawId
+app::query query
+app::unpack unpack
+app::pack pack
+app::metrics metrics
+app::scale scale
+app::unsafe_id unsafeId
+
+@converter lookup ids::decode ids::encode
+@converter query ids::decode ids::encode
+@converter unpack ids::decode -
+@converter pack - ids::encode

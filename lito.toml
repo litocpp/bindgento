@@ -1,0 +1,15 @@
+[workspace]
+name = "bindgento"
+members = ["core", "plugin", "values", "serde"]
+default-members = ["core"]
+
+[workspace.package]
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+bindgento = "0.1.0"
+bindgento-serde = "0.1.0"
+rstd-std = "0.1.19"
+rstd-serde = "0.1.19"
+wasmto = "0.1.0"

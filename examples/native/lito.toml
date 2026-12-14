@@ -1,0 +1,24 @@
+[package]
+name = "counter-native"
+version = "0.1.0"
+standard = "c++23"
+
+[[bin]]
+name = "counter-native"
+sources = ["main.cpp"]
+link-stdlib = false
+
+[profile.base]
+exceptions = false
+rtti = false
+
+[dependencies]
+identifiers = "0.1.0"
+counter = "0.1.0"
+bindgento = { version = "0.1.0", features = ["js"], usage = "tool" }
+vecjs = "0.1.0"
+vecjs-host = "0.1.0"
+rstd-nostd = { version = "0.1.5", usage = "link" }
+
+[external-sources.counter-api]
+path = ".."

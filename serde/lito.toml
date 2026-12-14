@@ -1,0 +1,20 @@
+[package]
+name = "bindgento-serde"
+version.workspace = true
+license.workspace = true
+standard = "c++23"
+lito-version = "0.8.17"
+
+[lib]
+module = "bindgento.serde.protocol"
+sources = ["src/protocol.cppm"]
+when = [{ condition = "feature.describe", source-groups = ["describe"] }]
+
+[source-groups.describe]
+sources = ["src/lib.cppm"]
+
+[features.describe]
+default = false
+
+[dependencies]
+rstd-serde = { workspace = true, condition = "feature.describe" }

@@ -1,0 +1,23 @@
+[package]
+name = "bindgento-values"
+version.workspace = true
+license.workspace = true
+standard = "c++23"
+lito-version = "0.8.17"
+
+[lib]
+module = "bindgento.values"
+sources = ["src/lib.cppm"]
+when = [
+  { condition = "feature.wasmto", source-groups = ["wasmto"] },
+]
+
+[source-groups.wasmto]
+sources = ["src/wasmto.cppm"]
+
+[features.wasmto]
+default = false
+
+[dependencies]
+rstd-std = { workspace = true }
+wasmto = { workspace = true, pub = true, condition = "feature.wasmto" }
