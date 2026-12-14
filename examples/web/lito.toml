@@ -1,6 +1,7 @@
 [package]
 name = "counter-web"
-version = "0.1.0"
+version.workspace = true
+license.workspace = true
 standard = "c++23"
 
 [[bin]]
@@ -9,19 +10,15 @@ module = "app.web"
 sources = ["main.cppm"]
 link-stdlib = false
 
-[profile.base]
-exceptions = false
-rtti = false
+[dependencies]
+identifiers = { workspace = true }
+counter = { workspace = true }
+bindgento = { workspace = true, features = ["js"], usage = "tool" }
+rstd-std = { workspace = true }
+wasmto = { workspace = true }
+wasmto-plugin = { workspace = true }
+wasmto-bindgen = { workspace = true, usage = "tool" }
+bindgento-values = { workspace = true, features = ["wasmto"] }
 
 [external-sources.counter-api]
-path = ".."
-
-[dependencies]
-identifiers = "0.1.0"
-counter = "0.1.0"
-bindgento = { version = "0.1.0", features = ["js"], usage = "tool" }
-rstd-std = "0.1.19"
-wasmto = "0.1.0"
-wasmto-plugin = "0.1.0"
-wasmto-bindgen = { version = "0.1.0", usage = "tool" }
-bindgento-values = { version = "0.1.0", features = ["wasmto"] }
+workspace = true
