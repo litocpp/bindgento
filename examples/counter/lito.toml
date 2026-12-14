@@ -2,6 +2,7 @@
 name = "counter"
 version.workspace = true
 license.workspace = true
+authors.workspace = true
 standard = "c++23"
 
 [lib]

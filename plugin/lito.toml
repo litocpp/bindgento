@@ -2,8 +2,9 @@
 name = "bindgento-plugin"
 version.workspace = true
 license.workspace = true
+authors.workspace = true
 standard = "c++23"
-lito-version = "0.8.17"
+lito-version = "0.8.18"
 
 [plugin]
 module = "bindgento.plugin"

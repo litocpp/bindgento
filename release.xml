@@ -1,0 +1,9 @@
+<release version="0.1.0" date="2026-12-15">
+  <description>
+    <ul>
+      <li>Collect exported C++ functions and types with the bindgento Clang plugin.</li>
+      <li>Generate JavaScript bindings and TypeScript declarations for vecjs and WebAssembly.</li>
+      <li>Share type descriptions and value conversions across native and web bindings.</li>
+    </ul>
+  </description>
+</release>
